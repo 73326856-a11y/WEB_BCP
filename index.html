@@ -281,6 +281,28 @@
       </div>
     </div>
   </div>
+  <!-- 1. Cargar el SDK de Supabase desde CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- 2. Inicializar y usar Supabase en tu JS -->
+<script>
+  const SUPABASE_URL = 'https://sntiihgdeqomwretrzpj.supabase.co'; // Tu Project URL
+  const SUPABASE_ANON_KEY = 'sb_publishable_siYXtS9Iwv1IigZ9pru1Sg_MbkWwkHn';                     // Tu anon key public
+
+  // Crear la conexión
+  const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // Ejemplo: Enviar o guardar datos en una tabla
+  async function guardarDatos(datos) {
+    const { data, error } = await supabase
+      .from('nombre_de_tu_tabla')
+      .insert([datos]);
+
+    if (error) console.error('Error al guardar:', error);
+    else console.log('Guardado con éxito:', data);
+  }
+</script>
   <script src="js/main.js"></script>
+  
 </body>
 </html>
