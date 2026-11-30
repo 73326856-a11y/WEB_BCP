@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registros Guardados | BCP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .contenedor-tabla { max-width: 1000px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+    th, td { padding: 14px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { background-color: #002a8d; color: #fff; }
+    tr:nth-child(even) { background-color: #f9fafb; }
+    .acciones-tabla { margin-top: 25px; display: flex; gap: 15px; align-items: center; }
+    .btn-nuevo { background: #ff6a00; color: #fff; padding: 12px 25px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+    .btn-borrar { background: #dc2626; color: #fff; border: none; padding: 12px 25px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap">
+      <div class="header-top">
+        <a class="logo" href="index.html"><img src="img/logo.svg" alt="BCP" /></a>
+        <nav class="seg-nav">
+          <a href="index.html">Personas</a>
+          <a href="pymes.html">Pymes</a>
+          <a href="empresas.html">Empresas</a>
+          <a href="registros.html" class="is-active">Ver Registros</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn-banca" href="banca.html">Banca por Internet</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Datos Registrados</h1>
+      <p>Lista de todas las cuentas creadas desde el formulario.</p>
+    </div>
+  </section>
+
+  <div class="contenedor-tabla">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombres y apellidos</th>
+          <th>DNI</th>
+          <th>Celular</th>
+          <th>Correo</th>
+          <th>Tipo de cuenta</th>
+          <th>Fecha y hora</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo-tabla"></tbody>
+    </table>
+
+    <div class="acciones-tabla">
+      <a href="cuenta.html" class="btn-nuevo">+ Registrar otra cuenta</a>
+      <button type="button" class="btn-borrar" onclick="borrarTodo()">Borrar todo</button>
+    </div>
+  </div>
+
+  <script>
+    function cargarTabla() {
+      const datos = JSON.parse(localStorage.getItem('cuentasBCP')) || [];
+      const tbody = document.getElementById('cuerpo-tabla');
+      tbody.innerHTML = '';
+
+      if (datos.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 20px;">Aún no hay datos ingresados.</td></tr>';
+        return;
+      }
+
+      datos.forEach((fila, index) => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${index + 1}</strong></td>
+            <td>${fila.nombres}</td>
+            <td>${fila.dni}</td>
+            <td>${fila.celular}</td>
+            <td>${fila.correo}</td>
+            <td>${fila.tipoCuenta}</td>
+            <td>${fila.fecha}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function borrarTodo() {
+      if (confirm('¿Seguro que deseas borrar todos los datos guardados?')) {
+        localStorage.removeItem('cuentasBCP');
+        cargarTabla();
+      }
+    }
+
+    cargarTabla();
+  </script>
+</body>
+</html>

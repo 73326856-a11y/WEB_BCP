@@ -28,23 +28,42 @@
   </section>
   <div class="panel">
     <form id="cuenta-form">
-      <div class="field"><label>Nombres y apellidos</label><input required /></div>
-      <div class="field"><label>DNI</label><input required maxlength="8" /></div>
-      <div class="field"><label>Celular</label><input required /></div>
-      <div class="field"><label>Correo</label><input type="email" required /></div>
+      <div class="field"><label>Nombres y apellidos</label><input id="nombres" required /></div>
+      <div class="field"><label>DNI</label><input id="dni" required maxlength="8" /></div>
+      <div class="field"><label>Celular</label><input id="celular" required /></div>
+      <div class="field"><label>Correo</label><input id="correo" type="email" required /></div>
       <div class="field">
         <label>Tipo de cuenta</label>
-        <select>
+        <select id="tipoCuenta">
           <option>Cuenta de ahorros soles</option>
           <option>Cuenta de ahorros dólares</option>
           <option>Cuenta corriente</option>
         </select>
       </div>
       <button class="btn-primary" type="submit">Continuar</button>
-      <div id="cuenta-result" class="result"></div>
     </form>
   </div>
-  <div class="overlay" id="search-modal"><div class="modal"><button class="close-x" data-close="search-modal">×</button><h3>Buscar</h3><input class="search-input" /></div></div>
-  <script src="js/main.js"></script>
+
+  <script>
+    document.getElementById('cuenta-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nuevoRegistro = {
+        nombres: document.getElementById('nombres').value,
+        dni: document.getElementById('dni').value,
+        celular: document.getElementById('celular').value,
+        correo: document.getElementById('correo').value,
+        tipoCuenta: document.getElementById('tipoCuenta').value,
+        fecha: new Date().toLocaleString()
+      };
+
+      let lista = JSON.parse(localStorage.getItem('cuentasBCP')) || [];
+      lista.push(nuevoRegistro);
+      localStorage.setItem('cuentasBCP', JSON.stringify(lista));
+
+      // Redirige inmediatamente a registros.html
+      window.location.href = 'registros.html';
+    });
+  </script>
 </body>
 </html>
